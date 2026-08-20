@@ -22,6 +22,12 @@ function Header({ page, setPage }) {
           >
             Activity 1
           </button>
+          <button className={page === 'grades' ? 'active' : ''} onClick={() => setPage('grades')}>
+            Activity 2
+          </button>
+          <button className={page === 'password' ? 'active' : ''} onClick={() => setPage('password')}>
+            Activity 3
+          </button>
           <button
             className={page === 'bill' ? 'active' : ''}
             onClick={() => setPage('bill')}
@@ -52,6 +58,24 @@ function Home({ setPage }) {
             className="primary tile-button"
             onClick={() => setPage('login')}
           >
+            Open Activity
+          </button>
+        </article>
+
+        <article className="activity-tile">
+          <b className="number">2</b>
+          <h2>Student Grade Evaluation</h2>
+          <p>Made by: Paul Laurence Reyes</p>
+          <button className="primary tile-button" onClick={() => setPage('grades')}>
+            Open Activity
+          </button>
+        </article>
+
+        <article className="activity-tile">
+          <b className="number">3</b>
+          <h2>Password Strength Checker</h2>
+          <p>Made by: Ana Marie Lim</p>
+          <button className="primary tile-button" onClick={() => setPage('password')}>
             Open Activity
           </button>
         </article>
@@ -257,6 +281,66 @@ function BillActivity() {
   )
 }
 
+function GradeActivity() {
+  const [studentName, setStudentName] = useState('')
+  const [score, setScore] = useState('')
+  const [result, setResult] = useState(null)
+
+  function handleEvaluate() {
+    if (!studentName.trim()) return setResult({ error: 'Please enter student name.' })
+    const numericScore = Number(score)
+    if (score === '' || numericScore < 0 || numericScore > 100) return setResult({ error: 'Invalid score.' })
+
+    let remark = 'Failed'
+    if (numericScore >= 90) remark = 'Excellent'
+    else if (numericScore >= 85) remark = 'Very Good'
+    else if (numericScore >= 80) remark = 'Good'
+    else if (numericScore >= 75) remark = 'Passed'
+    setResult({ studentName, score: numericScore, remark })
+  }
+
+  function handleClear() {
+    setStudentName('')
+    setScore('')
+    setResult(null)
+  }
+
+  const resultClass = result?.remark?.toLowerCase().replace(' ', '-') || ''
+
+  return <main className="activity-page"><section className="form-card"><header className="card-head"><h1>Student Grade Evaluation</h1><p>Activity 2</p></header><div className="card-body">
+    <label className="field"><span>Student Name</span><input placeholder="Enter student name" value={studentName} onChange={(event) => setStudentName(event.target.value)} /></label>
+    <label className="field"><span>Score</span><input type="number" placeholder="Enter score (0-100)" value={score} onChange={(event) => setScore(event.target.value)} /></label>
+    <div className="button-row"><button className="primary" onClick={handleEvaluate}>Evaluate</button><button className="secondary" onClick={handleClear}>Clear</button></div>
+    {result?.error && <p className="result error">{result.error}</p>}
+    {result?.remark && <div className={`grade-result ${resultClass}`}><span>Student Name</span><strong>{result.studentName}</strong><span>Score</span><strong>{result.score}</strong><span>Remarks</span><b>{result.remark}</b></div>}
+  </div></section></main>
+}
+
+function PasswordActivity() {
+  const [password, setPassword] = useState('')
+  const [result, setResult] = useState(null)
+
+  function handleCheck() {
+    if (!password) return setResult({ error: 'Please enter a password.' })
+    if (password.length >= 10) setResult({ status: 'Strong', message: 'You can use this password.' })
+    else if (password.length >= 6) setResult({ status: 'Medium', message: 'Consider creating a longer password.' })
+    else setResult({ status: 'Weak', message: 'Please create a stronger password.' })
+  }
+
+  function handleClear() {
+    setPassword('')
+    setResult(null)
+  }
+
+  return <main className="activity-page"><section className="form-card"><header className="card-head"><h1>Password Strength Checker</h1><p>Activity 3</p></header><div className="card-body">
+    <label className="field"><span>Password</span><input type="password" placeholder="Enter password" value={password} onChange={(event) => setPassword(event.target.value)} /></label>
+    <p className="counter">Character count: {password.length}</p>
+    <div className="button-row"><button className="primary" onClick={handleCheck}>Check Password</button><button className="secondary" onClick={handleClear}>Clear</button></div>
+    {result?.error && <p className="result error">{result.error}</p>}
+    {result?.status && <div className={`password-result ${result.status.toLowerCase()}`}><strong>Password Status: {result.status}</strong><p>{result.message}</p></div>}
+  </div></section></main>
+}
+
 export default function App() {
   const [page, setPage] = useState('home')
 
@@ -265,6 +349,8 @@ export default function App() {
       <Header page={page} setPage={setPage} />
       {page === 'home' && <Home setPage={setPage} />}
       {page === 'login' && <LoginActivity />}
+      {page === 'grades' && <GradeActivity />}
+      {page === 'password' && <PasswordActivity />}
       {page === 'bill' && <BillActivity />}
       <footer className="site-footer">
         Made by: Joseph Durano, Ana Marie Lim, Paul Laurence Reyes, and Margaret Anne Hilario.
