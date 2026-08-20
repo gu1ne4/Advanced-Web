@@ -27,25 +27,15 @@ button {
   align-items: center;
   justify-content: space-between;
 }
-.brand {
+.name {
   display: flex;
   align-items: center;
-  gap: 9px;
   padding: 0;
   background: transparent;
   color: #17223c;
   font-size: 18px;
   font-weight: 700;
   white-space: nowrap;
-}
-.brand span {
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  border-radius: 9px;
-  background: #4d35fa;
-  color: white;
 }
 .nav-links {
   display: flex;
@@ -96,19 +86,36 @@ button {
   grid-template-columns: minmax(280px, 390px);
   justify-content: center;
 }
-.activity-grid.two-cards {
-  grid-template-columns: repeat(2, minmax(280px, 390px));
-  justify-content: center;
-}
 .activity-tile {
   min-height: 242px;
   padding: 24px;
   display: flex;
   flex-direction: column;
   background: white;
-  border: 1px solid #dbe2ea;
-  border-radius: 16px;
-  box-shadow: 0 2px 2px #1623381f;
+  border: 1px solid #cfe0dc;
+  border-radius: 20px;
+  box-shadow:
+    0 12px 24px rgba(22, 51, 46, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  background: transparent;
+  color: #0f5f5a;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+}
+.activity-tile:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 16px 28px rgba(22, 51, 46, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 .number {
   width: 40px;
@@ -156,14 +163,17 @@ button {
   width: 416px;
   overflow: hidden;
   background: white;
-  border: 1px solid #d9e0e8;
-  border-radius: 16px;
-  box-shadow: 0 2px 2px #1623381f;
+  border: 1px solid #cfe0dc;
+  border-radius: 20px;
+  box-shadow:
+    0 16px 32px rgba(22, 51, 46, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 .card-head {
   padding: 22px 24px 21px;
   background: #4d35fa;
   color: white;
+  border-bottom: 4px solid #e8b44d;
 }
 .card-head h1 {
   margin: 0 0 3px;
@@ -176,6 +186,7 @@ button {
 }
 .card-body {
   padding: 25px 24px 24px;
+  background: linear-gradient(180deg, #ffffff 0%, #fbfdfc 100%);
 }
 .field {
   display: block;
@@ -248,34 +259,75 @@ button {
   background: #fff0f0;
   color: #c73737;
 }
-.password-result {
-  margin-top: 24px;
-  padding: 22px 20px;
-  border: 1px solid;
-  border-radius: 12px;
+.site-footer {
+  width: min(1216px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 24px 0 32px;
+  border-top: 1px solid #d7e2df;
+  color: #6b7f7b;
+  font-size: 13px;
+  text-align: center;
 }
-.password-result strong {
-  display: block;
-  margin-bottom: 10px;
-  font-size: 23px;
+
+/* Refreshed portal palette */
+.app {
+  background: #f4f8f6;
+  color: #16332e;
 }
-.password-result p {
-  margin: 0;
+.topbar {
+  background: #fcfdfb;
+  border-bottom-color: #cbdad6;
+  box-shadow: 0 2px 12px rgba(22, 51, 46, 0.08);
 }
-.password-result.weak {
-  border-color: #ff7777;
-  background: #fff1f1;
-  color: #c60000;
+.name {
+  color: #0f5f5a;
+  letter-spacing: -0.3px;
 }
-.password-result.medium {
-  border-color: #f2b51b;
-  background: #fffbeb;
-  color: #bd4b00;
+.nav-links .active,
+.primary {
+  background: #0f766e;
+  box-shadow: 0 2px 4px rgba(15, 118, 110, 0.22);
 }
-.password-result.strong {
-  border-color: #42db91;
-  background: #effdf6;
-  color: #00824e;
+.primary:hover {
+  background: #115e59;
+}
+.nav-links button {
+  color: #45615c;
+}
+.intro h1,
+.activity-tile h2 {
+  color: #16332e;
+}
+.intro p,
+.activity-tile p {
+  color: #58706c;
+}
+.activity-tile,
+.form-card {
+  border-color: #d4e1de;
+  box-shadow: 0 3px 10px rgba(22, 51, 46, 0.1);
+}
+.number {
+  background: #fff0d6;
+  color: #a95010;
+}
+.card-head {
+  background: #164e63;
+}
+.field input {
+  border-color: #bdcfca;
+}
+.field input:focus {
+  border-color: #0f766e;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+}
+.secondary {
+  background: #e8f0ed;
+  color: #234b43;
+}
+.counter,
+.hint {
+  color: #6c8580;
 }
 .login-success {
   text-align: center;
@@ -322,6 +374,77 @@ button {
   background: #ee0610;
   color: white;
   font-weight: 700;
+}
+
+/* Home and navigation refresh */
+.brand {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  background: transparent;
+  color: #0f5f5a;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+}
+
+.nav-links button {
+  position: relative;
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-links button::after {
+  position: absolute;
+  right: 16px;
+  bottom: 5px;
+  left: 16px;
+  height: 2px;
+  content: '';
+  border-radius: 99px;
+  background: #e8b44d;
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+
+.nav-links button:hover {
+  background: #e7f2ef;
+  color: #0f5f5a;
+  transform: translateY(-1px);
+}
+
+.nav-links button:hover::after,
+.nav-links .active::after {
+  transform: scaleX(1);
+}
+
+.intro h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(40px, 5vw, 56px);
+  letter-spacing: -1.4px;
+}
+
+.activity-tile {
+  position: relative;
+  padding: 30px 24px 24px;
+}
+
+.activity-tile::before {
+  position: absolute;
+  top: 0;
+  right: 24px;
+  left: 24px;
+  height: 5px;
+  content: '';
+  border-radius: 0 0 99px 99px;
+  background: #0f766e;
+}
+
+
+.activity-tile h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 20px;
 }
 @media (max-width: 850px) {
   .topbar {
