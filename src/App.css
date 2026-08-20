@@ -86,6 +86,10 @@ button {
   grid-template-columns: minmax(280px, 390px);
   justify-content: center;
 }
+.activity-grid.two-cards {
+  grid-template-columns: repeat(2, minmax(280px, 390px));
+  justify-content: center;
+}
 .activity-tile {
   min-height: 242px;
   padding: 24px;

@@ -22,6 +22,12 @@ function Header({ page, setPage }) {
           >
             Activity 1
           </button>
+          <button
+            className={page === 'bill' ? 'active' : ''}
+            onClick={() => setPage('bill')}
+          >
+            Activity 4
+          </button>
         </div>
       </nav>
     </header>
@@ -33,23 +39,31 @@ function Home({ setPage }) {
     <main className="home">
       <section className="intro">
         <h1>React Activity Portal</h1>
-        <p>
-          An interactive React activity demonstrating state, events,
-          conditional logic, and validation.
-        </p>
       </section>
 
-      <section className="activity-grid single-card">
+      <section className="activity-grid two-cards">
         <article className="activity-tile">
           <b className="number">1</b>
           <h2>Login Authentication</h2>
           <p>
-            Validate a username and password against sample credentials and
-            manage login/logout state.
+            Made by: Margaret Hilario
           </p>
           <button
             className="primary tile-button"
             onClick={() => setPage('login')}
+          >
+            Open Activity
+          </button>
+        </article>
+
+
+        <article className="activity-tile">
+          <b className="number">4</b>
+          <h2>Electricity Bill Calculator</h2>
+          <p>Made by: Joseph Durano</p>
+          <button
+            className="primary tile-button"
+            onClick={() => setPage('bill')}
           >
             Open Activity
           </button>
@@ -142,13 +156,116 @@ function LoginActivity() {
   )
 }
 
+function BillActivity() {
+  const [customerName, setCustomerName] = useState('')
+  const [consumption, setConsumption] = useState('')
+  const [result, setResult] = useState(null)
+
+  function handleCalculate() {
+    const kwh = Number(consumption)
+
+    if (!customerName.trim() || consumption === '' || kwh < 0) {
+      setResult({ error: 'Please enter valid customer details.' })
+      return
+    }
+
+    let rate = 18
+
+    if (kwh <= 100) rate = 10
+    else if (kwh <= 200) rate = 12
+    else if (kwh <= 300) rate = 15
+
+    const totalBill = kwh * rate
+
+    setResult({
+      customerName,
+      consumption: kwh,
+      rate,
+      totalBill,
+      highUsage: totalBill >= 5000,
+    })
+  }
+
+  function handleClear() {
+    setCustomerName('')
+    setConsumption('')
+    setResult(null)
+  }
+
+  return (
+    <main className="activity-page">
+      <section className="form-card">
+        <header className="card-head">
+          <h1>Electricity Bill Calculator</h1>
+          <p>Activity 4</p>
+        </header>
+
+        <div className="card-body">
+          <label className="field">
+            <span>Customer Name</span>
+            <input
+              placeholder="Enter customer name"
+              value={customerName}
+              onChange={(event) => setCustomerName(event.target.value)}
+            />
+          </label>
+
+          <label className="field">
+            <span>Electricity Consumption (kWh)</span>
+            <input
+              type="number"
+              min="0"
+              placeholder="Enter consumption in kWh"
+              value={consumption}
+              onChange={(event) => setConsumption(event.target.value)}
+            />
+          </label>
+
+          <div className="button-row">
+            <button className="primary" onClick={handleCalculate}>
+              Calculate Bill
+            </button>
+            <button className="secondary" onClick={handleClear}>
+              Clear
+            </button>
+          </div>
+
+          {result?.error && <p className="result error">{result.error}</p>}
+
+          {result?.totalBill !== undefined && (
+            <div className="bill-result">
+              <dl>
+                <dt>Customer Name</dt>
+                <dd>{result.customerName}</dd>
+                <dt>Consumption</dt>
+                <dd>{result.consumption} kWh</dd>
+                <dt>Rate</dt>
+                <dd>₱{result.rate} / kWh</dd>
+                <dt>Total Bill</dt>
+                <dd className="total">
+                  ₱{result.totalBill.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                </dd>
+              </dl>
+              <strong className={result.highUsage ? 'high-usage' : 'normal-usage'}>
+                {result.highUsage ? 'High Electricity Usage' : 'Normal Electricity Usage'}
+              </strong>
+            </div>
+          )}
+        </div>
+      </section>
+    </main>
+  )
+}
+
 export default function App() {
   const [page, setPage] = useState('home')
 
   return (
     <div className="app">
       <Header page={page} setPage={setPage} />
-      {page === 'home' ? <Home setPage={setPage} /> : <LoginActivity />}
+      {page === 'home' && <Home setPage={setPage} />}
+      {page === 'login' && <LoginActivity />}
+      {page === 'bill' && <BillActivity />}
       <footer className="site-footer">
         Made by: Joseph Durano, Ana Marie Lim, Paul Laurence Reyes, and Margaret Anne Hilario.
       </footer>
